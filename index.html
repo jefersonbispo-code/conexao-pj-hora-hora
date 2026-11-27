@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>C6 Conexão PJ · Hora a hora</title>
+<title>Ativação das contas - C6 Conexão PJ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -11,9 +11,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{
-  --bg:#F2F2F2; --panel:#FFFFFF; --panel-2:#F7F7F7; --ink:#121212; --muted:#5F5F5F; --line:#E0E0E0;
-  --teal:#121212; --teal-soft:#F6EDC4; --amber:#D4A900; --amber-soft:#FBF3D0; --red:#B23A48; --red-soft:#F6DDE0;
-  --slate:#9A9A9A; --on-accent:#FFFFFF; --gold:#C79A00;
+  --bg:#EEF1F4; --panel:#FFFFFF; --panel-2:#F6F8FA; --ink:#16202B; --muted:#5A6675; --line:#D5DBE2;
+  --teal:#0E6A6F; --teal-soft:#D8ECEC; --amber:#B97C0C; --amber-soft:#F5E6C4; --red:#B23A48; --red-soft:#F6DDE0;
+  --slate:#8595A6;
   --f-body:"Barlow", "Segoe UI", Roboto, Arial, sans-serif;
   --f-num:"Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
   box-sizing:border-box;
@@ -21,13 +21,13 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A0A0A; --panel:#151515; --panel-2:#1C1C1C; --ink:#F2F2F2; --muted:#A6A6A6; --line:#2A2A2A;
-    --teal:#F2C200; --teal-soft:#3A3010; --amber:#F2C200; --amber-soft:#3A3010; --red:#E06B78; --red-soft:#3B1D22; --slate:#6E6E6E; --on-accent:#121212; --gold:#F2C200;
+    --bg:#10161C; --panel:#18212A; --panel-2:#1D2731; --ink:#E6ECF1; --muted:#93A1AF; --line:#2A3642;
+    --teal:#3BB3AE; --teal-soft:#173A3C; --amber:#E7B54A; --amber-soft:#3A2F17; --red:#E06B78; --red-soft:#3B1D22; --slate:#6F7F90;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A0A0A; --panel:#151515; --panel-2:#1C1C1C; --ink:#F2F2F2; --muted:#A6A6A6; --line:#2A2A2A;
-    --teal:#F2C200; --teal-soft:#3A3010; --amber:#F2C200; --amber-soft:#3A3010; --red:#E06B78; --red-soft:#3B1D22; --slate:#6E6E6E; --on-accent:#121212; --gold:#F2C200;
+  --bg:#10161C; --panel:#18212A; --panel-2:#1D2731; --ink:#E6ECF1; --muted:#93A1AF; --line:#2A3642;
+  --teal:#3BB3AE; --teal-soft:#173A3C; --amber:#E7B54A; --amber-soft:#3A2F17; --red:#E06B78; --red-soft:#3B1D22; --slate:#6F7F90;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -45,7 +45,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .meta b{color:var(--ink);font-weight:600}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:500}
 .btn:hover{border-color:var(--slate)}
-.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--on-accent)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent}
 .btn[disabled]{opacity:.55;cursor:progress}
@@ -110,14 +110,14 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .bar-head input[type=search]{border:1px solid var(--line);background:var(--panel-2);border-radius:7px;padding:6px 10px;font-size:13px;min-width:220px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .seg button{border:0;background:var(--panel-2);padding:5px 10px;font-size:12.5px;cursor:pointer}
-.seg button.on{background:var(--teal);color:var(--on-accent)}
+.seg button.on{background:var(--teal);color:#fff}
 
 /* tabelas */
 .tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 thead th{position:sticky;top:0;background:var(--panel-2);font-weight:600;font-size:12.5px;color:var(--muted);text-align:left;cursor:pointer;user-select:none}
-thead th.num,td.num{text-align:center;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:14px}
+thead th.num,td.num{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:14px}
 thead th.num{font-family:var(--f-body);font-size:12.5px}
 thead th .arr{opacity:.35;margin-left:3px}
 thead th.sorted{color:var(--ink)}
@@ -241,7 +241,7 @@ select.sel{border:1px solid var(--line);background:var(--panel-2);border-radius:
 .hm td.rl{text-align:left;background:none;font-weight:600;color:var(--ink,inherit);padding-right:10px;white-space:nowrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:none;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--muted)}
-.seg button.on{background:var(--teal);color:var(--on-accent)}
+.seg button.on{background:var(--teal);color:#fff}
 .hbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal);font-weight:600}
 .warnbox{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:12.5px;color:var(--muted);margin-bottom:12px}
@@ -279,52 +279,120 @@ table.x th.sort:hover{color:var(--teal)}
 .leg2{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
 .leg2 i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-2px}
 .mtx td.c{text-align:center}
-/* identidade C6: faixa preta no topo, detalhes em amarelo */
-header.top{background:#121212;color:#F2F2F2;border-radius:14px;padding:18px 22px;align-items:center}
+
+/* sem barras de rolagem nas tabelas: a tabela ocupa a largura do card e o texto quebra linha; a pagina rola normalmente */
+.tscroll,.tscroll.tall{overflow:visible !important;max-height:none !important}
+table.x{width:100%;font-size:11.5px}
+table.x th,table.x td{padding:4px 5px;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+table.x td.num,table.x th.num{white-space:nowrap}
+table.x td.name{max-width:none;width:auto;overflow:visible;text-overflow:clip}
+table.x thead th{position:static}
+
+/* ---- sem barras de rolagem: tabelas na largura da tela; so nomes e textos longos quebram linha ---- */
+@media screen{
+  .tscroll,.tscroll.tall{overflow:visible;max-height:none}
+  table.x{width:100%;font-size:11.5px}
+  table.x th,table.x td{padding:4px 4px}
+  table.x td.num{font-size:11.5px}
+  table.x thead th{font-size:10.5px}
+  @media (max-width:1400px){ .wrap{padding-left:14px;padding-right:14px} .card{padding-left:12px;padding-right:12px} table.x,table.x td.num{font-size:11px} }
+  @media (max-width:1300px){ table.x,table.x td.num{font-size:10.5px} table.x th,table.x td{padding:3px 3px} table.x thead th{font-size:10px} }
+  table.x th{white-space:normal;overflow-wrap:normal;word-break:normal}
+  table.x td{white-space:normal;overflow-wrap:normal;word-break:normal}
+  table.x td.name{max-width:none;width:auto;min-width:90px}
+  table.x thead th{position:sticky;top:0;z-index:1}
+}
+
+/* ================= TEMA C6 VIVO ================= */
+:root{
+  --c6-black:#0B0B0B; --c6-carbon:#1A1A1A; --c6-yel:#FFC400; --c6-yel-2:#FFE066; --c6-amb:#FF9F1C;
+  --bg:#F3F3EF; --panel:#FFFFFF; --panel-2:#F8F7F2; --line:#E6E4DC;
+  --amber-soft:#FFF3C4; --teal-soft:#FFF3C4; --gold:#E0AC00;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.06);
+  --shadow-up:0 2px 4px rgba(0,0,0,.06),0 14px 32px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#080808;--panel:#141414;--panel-2:#1B1B1B;--line:#2A2A2A;--amber-soft:#3A2F08;--teal-soft:#3A2F08;--shadow:0 1px 2px rgba(0,0,0,.5);--shadow-up:0 10px 28px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#080808;--panel:#141414;--panel-2:#1B1B1B;--line:#2A2A2A;--amber-soft:#3A2F08;--teal-soft:#3A2F08;--shadow:0 1px 2px rgba(0,0,0,.5);--shadow-up:0 10px 28px rgba(0,0,0,.6)}
+body{background:var(--bg)}
+/* topo: preto C6 com brilho amarelo */
+header.top{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,rgba(255,196,0,.22) 0%,rgba(255,196,0,0) 45%),linear-gradient(135deg,#050505 0%,#161616 60%,#0B0B0B 100%);border-radius:20px;padding:20px 24px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+header.top::before{content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;border:36px solid rgba(255,196,0,.10);pointer-events:none}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--c6-yel),var(--c6-amb),var(--c6-yel));background-size:200% 100%;animation:c6flow 6s linear infinite}
+@keyframes c6flow{to{background-position:200% 0}}
+header.top .brand h1::after{background:linear-gradient(90deg,var(--c6-yel),var(--c6-amb));width:72px;height:5px}
+header.top .btn{border-radius:999px;transition:transform .15s,background .15s}
+header.top .btn:hover{transform:translateY(-1px);background:#2A2A2A}
+header.top .btn.primary{background:var(--c6-yel);border-color:var(--c6-yel);color:#0B0B0B;font-weight:600;box-shadow:0 6px 18px rgba(255,196,0,.35)}
+header.top .btn.primary:hover{background:var(--c6-yel-2)}
+/* abas em pilulas */
+.tabs{position:sticky;top:8px;z-index:30;gap:6px;border:1px solid #2E2E2E!important;background:var(--c6-black);padding:6px;border-radius:999px;margin:18px 0 18px;box-shadow:var(--shadow-up);width:max-content;max-width:100%}
+.tabs button{border:0!important;border-radius:999px;padding:9px 18px;color:#CFCFCF;font-weight:600;transition:background .2s,color .2s,transform .15s}
+.tabs button:hover{color:#fff;background:#262626}
+.tabs button.on{background:var(--c6-yel);color:#0B0B0B!important;box-shadow:0 4px 14px rgba(255,196,0,.4)}
+/* barra do consolidado */
+.kbar{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;width:max-content;max-width:100%;box-shadow:var(--shadow)}
+.kbar b{font-family:var(--f-num);font-size:15px}
+.kbar .sel{border-radius:999px;border-color:var(--c6-yel);background:var(--amber-soft);font-weight:600}
+/* KPIs em cartoes */
+.kpis{background:none!important;border:0!important;overflow:visible!important;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+.kpi{position:relative;background:var(--panel);border:1px solid var(--line)!important;border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--c6-yel),var(--c6-amb))}
+.kpi:nth-child(4n+2)::before{background:linear-gradient(90deg,#0B0B0B,#555)}
+.kpi:nth-child(4n+3)::before{background:linear-gradient(90deg,var(--c6-amb),var(--c6-yel))}
+.kpi:nth-child(4n+4)::before{background:linear-gradient(90deg,#555,#0B0B0B)}
+:root[data-theme="dark"] .kpi:nth-child(4n+2)::before,:root[data-theme="dark"] .kpi:nth-child(4n+4)::before{background:linear-gradient(90deg,#F2F2F2,#888)}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--shadow-up)}
+.kpi .n{text-transform:uppercase;letter-spacing:.05em;font-size:11px;font-weight:600}
+.kpi .v{font-size:clamp(24px,2.4vw,32px)}
+.kpi.proj{background:linear-gradient(160deg,var(--amber-soft),var(--panel) 70%)}
+/* cartoes e controles */
+.card,.ctrl{border-radius:18px;box-shadow:var(--shadow);border-color:var(--line)}
+.card{padding:18px 20px;animation:c6in .35s ease both}
+@keyframes c6in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{font-size:20px;display:flex;align-items:center;gap:10px}
+.card h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c6-yel);box-shadow:0 0 0 4px rgba(255,196,0,.22);flex:none}
+.ctrl select,select.sel{border-radius:10px;transition:border-color .15s,box-shadow .15s}
+.ctrl select:hover,.ctrl select:focus,select.sel:focus{border-color:var(--c6-yel);box-shadow:0 0 0 3px rgba(255,196,0,.25)}
+.btn{border-radius:999px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--c6-yel);box-shadow:0 6px 16px rgba(255,196,0,.25)}
+.btn.ghost{background:var(--panel)}
+/* tabelas */
+.tscroll{border-radius:14px;border-color:var(--line)}
+table.x thead th,thead th{background:var(--c6-black)!important;color:#F2F2F2!important;border-bottom:0}
+table.x thead tr.grp th{background:var(--c6-carbon)!important}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:rgba(255,196,0,.10)!important}
+table.funil tr.destaque td{background:linear-gradient(90deg,rgba(255,196,0,.28),rgba(255,196,0,.10))!important}
+table.funil tr.destaque td.name{box-shadow:inset 4px 0 0 var(--c6-yel)}
+table.funil td.tot,table.funil th.tot{background:rgba(255,196,0,.08)}
+table.funil tr.aux td{color:var(--muted);font-style:italic}
+td.c6bar{background-image:linear-gradient(90deg,rgba(255,196,0,.55),rgba(255,159,28,.45));background-repeat:no-repeat;background-size:var(--w,0%) 62%;background-position:left center;transition:background-size .6s ease}
+.legend2{margin-top:10px}
+/* login e vazio */
+dialog{border-radius:18px;box-shadow:var(--shadow-up)}
+dialog h2::after{content:"";display:block;width:48px;height:4px;border-radius:2px;background:var(--c6-yel);margin-top:8px}
+.empty{border-radius:20px;border-color:var(--c6-yel)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:700px){.tabs{width:auto;border-radius:16px;position:static}.kbar{width:auto;border-radius:14px}}
+/* identidade C6 no topo (texto claro) */
+header.top{color:#F2F2F2;align-items:center}
 header.top .brand p,header.top .meta{color:#BDBDBD}
 header.top .meta b{color:#F2F2F2}
 header.top .brand h1{color:#FFFFFF}
-header.top .brand h1::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:#F2C200;margin-top:8px}
+header.top .brand h1::after{content:"";display:block;margin-top:8px;border-radius:2px}
 header.top .btn{background:#1E1E1E;border-color:#3A3A3A;color:#F2F2F2}
-header.top .btn.primary{background:#F2C200;border-color:#F2C200;color:#121212}
-.tabs button.on{border-bottom-color:var(--gold)!important}
-header.top{display:grid!important;grid-template-columns:auto 1fr auto auto;gap:22px}
-header.top .lg{display:flex;align-items:center}
-header.top .lg img{height:56px;width:auto;display:block;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-header.top .lg-c6{padding-right:22px;border-right:1px solid #333}
-header.top .lg-act{padding-left:22px;border-left:1px solid #333}
-header.top .lgtxt{font:600 15px var(--f-body);color:#BDBDBD;letter-spacing:.02em}
-@media (max-width:900px){header.top{grid-template-columns:auto 1fr auto}header.top .actions{grid-column:1/-1}}
-/* linhas de percentual sempre grifadas */
-/* % : faixa fina dourada + fundo bem leve + numero em dourado escuro */
-:root{--pct-bg:rgba(212,169,0,.07);--pct-ink:#8A6A00}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pct-bg:rgba(242,194,0,.07);--pct-ink:#F2C200}}
-:root[data-theme="dark"]{--pct-bg:rgba(242,194,0,.07);--pct-ink:#F2C200}
-tr.pctrow td{background:var(--pct-bg)!important}
-tr.pctrow td.num{color:var(--pct-ink)!important;font-weight:600}
-tr.pctrow td.name{color:var(--ink)!important;font-style:normal;font-weight:500;box-shadow:inset 3px 0 0 var(--gold)}
-td.pctcol{background:var(--pct-bg)!important;color:var(--pct-ink)!important;font-weight:600}
-td.pctcol.good{color:#1E8449!important} td.pctcol.bad{color:var(--red)!important}
-/* coluna fixa (Indicador) precisa de fundo OPACO, senao os numeros aparecem por baixo ao rolar */
-table.dia2 td.stick,table.dia2 th.stick{background:var(--panel)!important;z-index:3}
-table.dia2 tr.pctrow td.stick{background:linear-gradient(var(--pct-bg),var(--pct-bg)),var(--panel)!important}
-table.dia2 tr.destaque td.stick{background:linear-gradient(var(--amber-soft),var(--amber-soft)),var(--panel)!important}
-/* consolidado do mes + filtro de safras */
-.kbar{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:14px}
-.kbar .sel,.fsafra{border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:var(--panel);color:var(--ink);font:inherit}
-th .st{display:block;font-size:10px;font-weight:600;letter-spacing:.02em;margin-top:2px}
-th .st.on{color:#1E8449} th .st.off{color:var(--muted)}
-
-#view table.fit th,#view table.fit td{text-align:center}
-#view table.fit th:first-child,#view table.fit td:first-child{text-align:left}
+header.top .toast{color:#BDBDBD}
+thead th.sorted,th.sorted,thead th:hover{color:var(--c6-yel)!important}
+thead th .arr{color:inherit}
+.filters{border-radius:16px;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
-  <header class="top"><div class="lg lg-c6"><img src="data:image/jpeg;base64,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" alt="C6 Bank"></div>
+  <header class="top">
     <div class="brand">
-      <h1>Hora a hora — C6 Conexão PJ</h1>
-      <p>Abertura de conta (Correntista e Não Correntista) e Ativação · acompanhamento hora a hora</p>
+      <h1><span class="logo hidden" id="logo"></span>Ativação das contas - C6 Conexão PJ</h1>
+      <p>Contas abertas, % de ativação, gatilhos de R$ 1 mil e oportunidades · Visão Cliente do C6 (tabela VISAO_CLIENTE_C6_PJ)</p>
     </div>
     <div class="actions">
       <div class="meta" id="meta">Nenhuma base carregada</div>
@@ -335,7 +403,7 @@ th .st.on{color:#1E8449} th .st.off{color:var(--muted)}
       <button class="btn ghost hidden" id="btnLogout">Sair</button>
       <button class="btn ghost" id="btnTheme" aria-label="Alternar tema claro e escuro">Tema</button>
     </div>
-  <div class="lg lg-act"><img src="data:image/jpeg;base64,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" alt="Actionline"></div></header>
+  </header>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <section id="emptyState" class="empty">
     <h2 id="emptyTitle">Carregando a base…</h2>
@@ -343,16 +411,20 @@ th .st.on{color:#1E8449} th .st.off{color:var(--muted)}
   </section>
   <main id="main" class="hidden">
     <div class="ctrl">
-      <label>Data<select id="selData"></select></label>
-      <label>Operação<select id="selOp"></select></label>
-      <button class="btn ghost" id="btnXlsx">Baixar Excel</button>
+      <label>Safra (mês de abertura)<select id="selSafra"></select></label>
+      <label>Setor (CNAE agrupado)<select id="selSetor"></select></label>
+      <label>Janela<select id="selJan"><option value="">Todas as contas</option><option value="aberta">Só janela aberta</option></select></label>
+      <label id="lblLib">Produto liberado<select id="selLib">
+        <option value="">Todos</option><option value="car">Cartão de crédito</option><option value="bol">Boleto</option><option value="pay">C6 Pay</option><option value="lim">Limite da conta</option>
+        <option value="pix">PIX (chave forte pendente)</option><option value="nenhum">Nenhum produto liberado</option></select></label>
     </div>
-    <div class="kbar" id="metaBar"></div>
     <section class="kpis" id="kpis"></section>
     <nav class="tabs" id="tabs" role="tablist">
-      <button data-t="hh" class="on">Hora a hora</button>
-      <button data-t="acum">Acumulado do dia</button>
-      <button data-t="tab">Tabulações</button>
+      <button data-t="geral" class="on">Visão geral</button>
+      <button data-t="gatilhos">Gatilhos</button>
+      <button data-t="setores">Setores</button>
+      <button data-t="oport">Oportunidades</button>
+      <button data-t="analitico">Analítico</button>
       <button data-t="acessos" id="tabAcessos" class="hidden">Acessos</button>
     </nav>
     <div id="view"></div>
@@ -374,7 +446,7 @@ th .st.on{color:#1E8449} th .st.off{color:var(--muted)}
 /* ================= CONFIG ================= */
 const SB_URL = "https://jycygfrkvdvdwshhbppp.supabase.co";
 const SB_KEY = "sb_publishable_0OCnz8b3eZye-ft-wBCDug_wzHQP3aT";
-const PAINEL = "horahora_cxpj";
+const PAINEL = "ativacao_cxpj";
 const BUCKET = "paineis";
 const CONFIG_OK = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SB_URL) && SB_KEY.length > 20;
 const sb = CONFIG_OK && window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
@@ -391,23 +463,38 @@ const div = (a, b) => b ? a / b : NaN;
 const fMes = m => { m = String(m); return /^\d{6}$/.test(m) ? ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+m.slice(4) - 1] + "/" + m.slice(2,4) : m; };
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function toast(msg, kind){ const t = $("#toast"); t.textContent = msg || ""; t.className = "toast" + (kind ? " " + kind : ""); }
-const toMeta = r => r ? { fileName:r.arquivo, rows:r.linhas, updatedAt:r.atualizado_em, path:r.storage_path } : null;
 
-/* ================= HORA A HORA C6 CONEXAO PJ ================= */
-const OPS = ["PJ CORRENTISTA","PJ NAO CORRENTISTA","PJ ATIVACAO"];
-const OPN = { "ABERTURA":"Consolidado abertura de conta", "PJ CORRENTISTA":"PJ Correntista", "PJ NAO CORRENTISTA":"PJ Não Correntista", "PJ ATIVACAO":"PJ Ativação" };
-const ABER = "ABERTURA", CORR = "PJ CORRENTISTA", NCOR = "PJ NAO CORRENTISTA";
-/* operacoes que compoem cada visao: abertura de conta = Correntista + Nao Correntista */
-const opsDe = op => (op || S.op || ABER) === ABER ? [CORR, NCOR] : [op || S.op];
-const MET = ["DISCAGEM","ALO","CONTATO_EFETIVO","CPC","SUCESSO","TEMPO_FALADO_SEG","AGENTES_ATENDENDO","AGENTES_LOGADOS","LOGADO_SEG","PAUSA_SEG","AGENTES_PAUSA"];
-const S = { tabModo:"n", tabSort:{ k:"tot", d:-1 }, cfg:{}, editMeta:false, rows:null, tab:[], meta:null, loadedAsset:null, datas:[], data:"", op:"", view:"hh", atualizado:"" };
-const fD = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) : "–";
-const fDelta = v => !isFinite(v) ? "–" : (v >= 0 ? "+" : "−") + fPct(Math.abs(v), 0);
-const corD = v => !isFinite(v) ? "inherit" : v >= 0 ? "#1E8449" : "#C0392B";
+const toMeta = r => r ? { fileName:r.arquivo, rows:r.linhas, updatedAt:r.atualizado_em, path:r.storage_path } : null;
+const fR = v => isFinite(v) ? "R$\u00a0" + nf.format(Math.round(v)) : "–";
+const fD = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "–";
+const fDM = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) : "–";
+const fSafra = m => fMes(String(m).replace("-", ""));
+
+/* ================= REGRAS =================
+   conta = DT_CONTA_CRIADA preenchida; balde da safra = contas com STATUS_CONTA liberada abertas no mes
+   % ativacao (faixa da meta) = FL_ATIVA do C6 / balde, na foto
+   gatilhos (R$ 1.000): data = 1a foto em que a condicao virou 1 (vem da query); vale se <= fim da janela */
+const GAT = [
+  { k:"pix", nome:"Cash In + PIX forte", col:"DT_G_PIX" },
+  { k:"bol", nome:"Boleto", col:"DT_G_BOLETO" },
+  { k:"car", nome:"Cartão", col:"DT_G_CARTAO" },
+  { k:"pay", nome:"TPV C6 Pay", col:"DT_G_C6PAY" }
+];
+const FAIXAS = [0.20, 0.25, 0.35];
+const PROD = [{ k:"car", nome:"Cartão de crédito" }, { k:"bol", nome:"Boleto" }, { k:"pay", nome:"C6 Pay" }, { k:"lim", nome:"Limite da conta" }];
+const libOk = r => !S.prodLib ? true : S.prodLib === "pix" ? r.pixPend : S.prodLib === "nenhum" ? r.lib && r.nProd === 0 : r.prod[S.prodLib];
+const COLS_TXT = ["DATA_BASE","CD_CPF_CNPJ","NOME_CLIENTE","NOME_DO_MASTER","TELEFONE","TELEFONE_APP","BASE_ORIGEM","STATUS_ABERTURA_CC","STATUS_CONTA","STATUS_LEAD",
+  "DT_CONTA_CRIADA","DT_PRIMEIRO_ACESSO_CONTA","DT_CADASTRO_CHAVEPIX","TIPO_CHAVEPIX","SAFRA","JANELA_FIM","DT_G_PIX","DT_G_BOLETO","DT_G_CARTAO","DT_G_C6PAY","DT_ATIVA_C6","SETOR","CNAE_FISCAL","NM_CNAE","TELEFONE_ATENDIMENTO","FONTE_TELEFONE"];
+const COLS_NUM = ["FL_PRIMEIRO_ACESSO","FL_ATIVA","CADASTRO_CHAVEPIXFORTE","FL_CASH_IN_MAIOR_0","FL_CASH_IN_MAIOR_1000","VL_CASH_IN","FL_EMISSAO_BOLETO_MAIOR_0","FL_EMISSAO_BOLETO_MAIOR_1000",
+  "VL_EMISSAO_BOLETO","FL_SOLICITACAO_C6PAY","FL_ENTREGA_C6PAY","TPV_C6PAY_M0","TPV_C6PAY_M1","CARTAO_ATIVO","FL_CARTAO_MAIOR_1000","SPENDING_CREDITO_M0","SPENDING_CREDITO_M1",
+  "FL_ELEGIBILIDADE_BOLETO","ELEGIBILIDADE_C6PAY","LIMITE_CARTAO","LIMITE_CONTA"];
+const DATE_COLS = new Set(["DATA_BASE","DT_CONTA_CRIADA","DT_PRIMEIRO_ACESSO_CONTA","DT_CADASTRO_CHAVEPIX","JANELA_FIM","DT_G_PIX","DT_G_BOLETO","DT_G_CARTAO","DT_G_C6PAY","DT_ATIVA_C6"]);
+const EVO_COLS = ["DATA_BASE","SAFRA","CONTAS","ATIVAS_C6","ATIVAS_GATILHO","G_PIX","G_BOLETO","G_CARTAO","G_C6PAY"];
+const S = { prodLib:"", rows:null, evo:[], meta:null, loadedAsset:null, safras:[], safra:"", setor:"", janela:"", tab:"geral", oport:"ativ", setorSel:"", busca:"", sortK:"DT_CONTA_CRIADA", sortD:-1, dataBase:"" };
 
 /* ================= LEITURA ================= */
 const normKey = k => String(k).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u00a0/g, " ").trim().toUpperCase().replace(/\s+/g, "_");
-const num = v => { if (v == null || v === "") return 0; if (typeof v === "number") return v; const n = Number(String(v).replace(/\./g, "").replace(",", ".")); return isFinite(n) ? n : 0; };
+const num = v => { if (v == null || v === "") return 0; if (typeof v === "number") return v; const t = String(v).trim(); const n = Number(/,\d{1,2}$/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "")); return isFinite(n) ? n : 0; };
 const clean = v => v == null ? "" : String(v).replace(/\u00a0/g, " ").trim();
 function isoDate(v){
   if (v == null || v === "") return "";
@@ -416,8 +503,6 @@ function isoDate(v){
   const t = String(v).trim(); let m = t.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[1] + "-" + m[2] + "-" + m[3];
   m = t.match(/^(\d{2})\/(\d{2})\/(\d{4})/); if (m) return m[3] + "-" + m[2] + "-" + m[1]; return "";
 }
-const CONS = "PJ CONSOLIDADO";
-const opNorm = v => { const t = normKey(v).replace(/_/g, " "); return t.includes("CONSOL") ? CONS : t.includes("ATIV") ? "PJ ATIVACAO" : t.includes("NAO") ? "PJ NAO CORRENTISTA" : "PJ CORRENTISTA"; };
 async function readFile(file){
   const name = file.name.toLowerCase(); let wb;
   if (name.endsWith(".csv") || name.endsWith(".txt")){
@@ -426,239 +511,279 @@ async function readFile(file){
     const FS = [["\t",cnt("\t")],[";",cnt(";")],[",",cnt(",")]].sort((a,b) => b[1]-a[1])[0][0];
     wb = XLSX.read(text, { type:"string", FS, raw:true });
   } else wb = XLSX.read(await file.arrayBuffer(), { type:"array", cellDates:true });
-  const out = { main:null, tab:null };
+  const out = { contas:null, evo:null };
   for (const sn of wb.SheetNames){
     const r = XLSX.utils.sheet_to_json(wb.Sheets[sn], { defval:null, raw:true });
     if (!r.length) continue;
     const keys = Object.keys(r[0]).map(normKey);
-    if (keys.includes("DATA_REF") && keys.includes("HORA") && keys.includes("DISCAGEM")) out.main = r;
-    else if (keys.includes("DATA_REF") && keys.includes("STATUS") && keys.includes("QTD")) out.tab = r;
+    if (keys.includes("CD_CPF_CNPJ") && keys.includes("DT_CONTA_CRIADA")) out.contas = r;
+    else if (keys.includes("DATA_BASE") && keys.includes("SAFRA") && keys.includes("CONTAS")) out.evo = r;
   }
-  if (!out.main && !out.tab) throw new Error("Não encontrei as colunas DATA_REF, HORA e DISCAGEM. Exporte a tabela dbo.C6_CXPJ_HORA_HORA.");
+  if (!out.contas) throw new Error("Não encontrei as colunas CD_CPF_CNPJ e DT_CONTA_CRIADA. Use a saída 1 da query C6_CXPJ_ATIVACAO_PAINEL.");
   return out;
 }
-function encode(lido){
-  const pega = (rows, f) => { if (!rows) return null; const km = {}; Object.keys(rows[0]).forEach(k => km[normKey(k)] = k); return rows.map(r => f(r, km)).filter(Boolean); };
-  const main = pega(lido.main, (r, km) => { const d = isoDate(r[km.DATA_REF]); if (!d) return null;
-    const o = { DATA:d, HORA:num(r[km.HORA]), OP:opNorm(r[km.OPERACAO]), META:num(r[km.META_DIA]), HI:km.HORA_INI ? num(r[km.HORA_INI]) : 9, HF:km.HORA_FIM ? num(r[km.HORA_FIM]) : 19,
-      ATU:km.ATUALIZADO_EM ? atuLocal(r[km.ATUALIZADO_EM]) : "" };
-    MET.forEach(m => o[m] = km[m] ? num(r[km[m]]) : 0); return o; });
-  const tab = pega(lido.tab, (r, km) => { const d = isoDate(r[km.DATA_REF]); if (!d) return null;
-    return { DATA:d, HORA:num(r[km.HORA]), OP:opNorm(r[km.OPERACAO]), TIPO:clean(r[km.TIPO]), STATUS:clean(r[km.STATUS]), QTD:num(r[km.QTD]), TEMPO:num(r[km.TEMPO_FALADO_SEG]) }; });
-  /* arquivo so com tabulacoes: mantem a base hora a hora atual */
-  return { v:"h1", main:main || (S.rows || []), tab:tab || (main ? [] : S.tab || []) };
+function encode(x){
+  const rows = x.contas, km = {}; Object.keys(rows[0]).forEach(k => km[normKey(k)] = k);
+  const data = [];
+  for (const r of rows){
+    if (!clean(r[km.CD_CPF_CNPJ]) || !r[km.DT_CONTA_CRIADA]) continue;
+    data.push(COLS_TXT.map(c => km[c] == null ? "" : DATE_COLS.has(c) ? isoDate(r[km[c]]) : clean(r[km[c]]))
+      .concat(COLS_NUM.map(c => km[c] == null ? null : (r[km[c]] == null || r[km[c]] === "" ? null : num(r[km[c]])))));
+  }
+  let evo = [];
+  if (x.evo && x.evo.length){ const ke = {}; Object.keys(x.evo[0]).forEach(k => ke[normKey(k)] = k);
+    evo = x.evo.map(r => EVO_COLS.map((c, i) => i === 0 ? isoDate(r[ke[c]]) : i === 1 ? clean(r[ke[c]]).slice(0, 7) : num(r[ke[c]]))); }
+  return { v:"a1", txt:COLS_TXT, num:COLS_NUM, data, evo };
 }
-const encLen = enc => enc && enc.main ? enc.main.length : 0;
+const encLen = enc => enc && enc.data ? enc.data.length : 0;
 function load(enc, meta){
-  S.rows = enc.main || []; S.tab = enc.tab || []; S.meta = meta || S.meta;
-  S.datas = Array.from(new Set(S.rows.map(r => r.DATA))).sort();
-  S.data = S.datas[S.datas.length - 1] || "";
-  S.atualizado = S.rows.filter(r => r.DATA === S.data).map(r => r.ATU).sort().pop() || "";
+  const T = enc.txt, N = enc.num;
+  S.rows = enc.data.map(a => { const o = {}; T.forEach((c, i) => o[c] = a[i]); N.forEach((c, i) => o[c] = a[T.length + i]); return prep(o); });
+  S.evo = (enc.evo || []).map(a => { const o = {}; EVO_COLS.forEach((c, i) => o[c] = a[i]); return o; });
+  S.meta = meta || S.meta;
+  S.dataBase = S.rows.reduce((m, r) => r.DATA_BASE > m ? r.DATA_BASE : m, "");
+  S.rows.forEach(r => posFoto(r));
+  S.safras = Array.from(new Set(S.rows.map(r => r.safra).filter(Boolean))).sort();
+  S.setores = Array.from(new Set(S.rows.map(r => r.SETOR || "SEM ENRIQUECIMENTO"))).sort();
+  if (S.safra && !S.safras.includes(S.safra)) S.safra = "";
   $("#emptyState").classList.add("hidden"); $("#main").classList.remove("hidden");
-  buildControls(); renderMeta(); refresh(); loadConfig();
+  buildControls(); renderMeta(); refresh();
+}
+const fimJanela = sf => { const y = +sf.slice(0, 4), m = +sf.slice(5, 7); const d = new Date(y, m + 1, 0); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function prep(r){
+  r.safra = r.SAFRA || (r.DT_CONTA_CRIADA ? r.DT_CONTA_CRIADA.slice(0, 7) : "");
+  r.fim = r.JANELA_FIM || (r.safra ? fimJanela(r.safra) : "");
+  r.SETOR = r.SETOR || "SEM ENRIQUECIMENTO";
+  r.lib = String(r.STATUS_CONTA).toUpperCase() === "LIBERADA";
+  r.telC6 = r.TELEFONE_APP || r.TELEFONE || "";
+  /* produtos liberados (levantamento do agente, 12/11): so com a conta LIBERADA; as flags nao desligam quando a conta cai
+     cartao de credito = LIMITE_CARTAO > 0 · boleto = FL_ELEGIBILIDADE_BOLETO = 1 · C6 Pay = ELEGIBILIDADE_C6PAY = 1 · limite da conta = LIMITE_CONTA > 0
+     PIX nao tem coluna de liberacao: aparece como oportunidade quando a chave forte ainda nao foi cadastrada */
+  r.prod = { car:r.lib && (r.LIMITE_CARTAO || 0) > 0, bol:r.lib && r.FL_ELEGIBILIDADE_BOLETO === 1, pay:r.lib && r.ELEGIBILIDADE_C6PAY === 1, lim:r.lib && (r.LIMITE_CONTA || 0) > 0 };
+  r.pixPend = r.lib && r.CADASTRO_CHAVEPIXFORTE !== 1;
+  r.nProd = PROD.filter(p => r.prod[p.k]).length;
+  r.prodTxt = !r.lib ? "Nenhum (conta não liberada)" : (PROD.filter(p => r.prod[p.k]).map(p => p.nome).join(", ") || "Nenhum");
+  r.ativaC6 = r.FL_ATIVA === 1;
+  r.g = {}; GAT.forEach(x => { const d = r[x.col]; r.g[x.k] = !!d && (!r.fim || d <= r.fim); });
+  r.ativaG = GAT.some(x => r.g[x.k]);
+  r.nG = GAT.filter(x => r.g[x.k]).length;
+  r.spend0 = r.SPENDING_CREDITO_M0 || 0; r.spend1 = r.SPENDING_CREDITO_M1 || 0;
+  r.tpv0 = r.TPV_C6PAY_M0 || 0; r.tpv1 = r.TPV_C6PAY_M1 || 0;
+  return r;
+}
+/* M1 so vale se o mes anterior a foto estiver dentro da janela (>= mes da abertura) */
+function posFoto(r){
+  const fm = S.dataBase.slice(0, 7), y = +fm.slice(0, 4), m = +fm.slice(5, 7), m1 = m === 1 ? (y - 1) + "-12" : y + "-" + String(m - 1).padStart(2, "0");
+  r.m1ok = !!r.safra && m1 >= r.safra;
+  r.janAberta = !!r.fim && S.dataBase <= r.fim;
+  r.diasJan = r.fim ? Math.round((new Date(r.fim + "T12:00:00") - new Date(S.dataBase + "T12:00:00")) / 864e5) : NaN;
+  r.spendJan = r.spend0 + (r.m1ok ? r.spend1 : 0); r.tpvJan = r.tpv0 + (r.m1ok ? r.tpv1 : 0);
+  /* garantia: com o valor da janela >= R$ 1.000 na foto, o gatilho conta (mesma regra da query) */
+  if (!r.g.car && r.CARTAO_ATIVO === 1 && r.spendJan >= 1000 && r.janAberta){ r.g.car = true; r.DT_G_CARTAO = r.DT_G_CARTAO || S.dataBase; }
+  if (!r.g.pay && r.tpvJan >= 1000 && r.janAberta){ r.g.pay = true; r.DT_G_C6PAY = r.DT_G_C6PAY || S.dataBase; }
+  r.ativaG = GAT.some(x => r.g[x.k]); r.nG = GAT.filter(x => r.g[x.k]).length;
 }
 function renderMeta(){
   if (!S.rows){ $("#meta").textContent = "Nenhuma base carregada"; return; }
   const m = S.meta, when = m && m.updatedAt ? new Date(m.updatedAt).toLocaleString("pt-BR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" }) : null;
-  $("#meta").innerHTML = (when ? "Atualizado em <b>" + esc(when) + "</b><br>" : "<b>Somente nesta tela</b><br>") + "Dados até " + esc(S.atualizado ? S.atualizado.replace("T", " ").slice(0, 16) : fD(S.data));
+  $("#meta").innerHTML = (when ? "Atualizado em <b>" + esc(when) + "</b><br>" : "<b>Somente nesta tela</b><br>") + "Foto da Visão Cliente de " + esc(fD(S.dataBase)) + " · " + fInt(S.rows.length) + " contas";
 }
+
+/* ================= CONTROLES ================= */
+function opts(list, sel, all, fmt){ return (all ? '<option value="">' + all + '</option>' : '') + list.map(v => '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(fmt ? fmt(v) : v) + '</option>').join(""); }
 function buildControls(){
-  $("#selData").innerHTML = S.datas.slice().reverse().map(d => '<option value="' + d + '"' + (d === S.data ? ' selected' : '') + '>' + fD(d) + "/" + d.slice(0, 4) + '</option>').join("");
-  $("#selOp").innerHTML = [["", OPN[ABER]]].concat(OPS.map(o => [o, OPN[o]])).map(([v, t]) => '<option value="' + v + '"' + (v === S.op ? ' selected' : '') + '>' + t + '</option>').join("");
+  $("#selSafra").innerHTML = opts(S.safras, S.safra, "Todas as safras", fSafra);
+  $("#selSetor").innerHTML = opts(S.setores, S.setor, "Todos");
+  $("#selJan").value = S.janela; $("#selLib").value = S.prodLib;
 }
-$("#selData").onchange = e => { S.data = e.target.value; refresh(); };
-$("#selOp").onchange = e => { S.op = e.target.value; refresh(); };
-$("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.view = b.dataset.t; document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b)); refresh(); };
+$("#selSafra").onchange = e => { S.safra = e.target.value; refresh(); };
+$("#selSetor").onchange = e => { S.setor = e.target.value; refresh(); };
+$("#selJan").onchange = e => { S.janela = e.target.value; refresh(); };
+$("#selLib").onchange = e => { S.prodLib = e.target.value; refresh(); };
+$("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.tab = b.dataset.t; document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b)); refresh(); };
 
 /* ================= CALCULO ================= */
-function soma(rows){ const a = {}; MET.forEach(m => a[m] = 0); rows.forEach(r => MET.forEach(m => a[m] += r[m])); return a; }
-const daOp = r => opsDe("").includes(r.OP);
-/* no consolidado, HC e agentes vem da linha PJ CONSOLIDADO (agente conta 1 vez, mesmo logado em Correntista e Nao Correntista) */
-const HCF = ["AGENTES_LOGADOS","LOGADO_SEG","PAUSA_SEG","AGENTES_ATENDENDO","AGENTES_PAUSA"];
-function horasDia(d){ return Array.from(new Set(S.rows.filter(r => r.DATA === d && daOp(r)).map(r => r.HORA))).sort((a, b) => a - b); }
-function porHora(d, op){
-  const lst = opsDe(op);
-  const m = new Map(); S.rows.filter(r => r.DATA === d && lst.includes(r.OP)).forEach(r => { const a = m.get(r.HORA) || (m.set(r.HORA, soma([])), m.get(r.HORA)); MET.forEach(k => a[k] += r[k]); });
-  if (lst.length > 1){   /* abertura de conta: Correntista e Nao Correntista sao a MESMA equipe -> HC de uma linha so (nao soma) */
-    m.forEach(a => HCF.forEach(k => a[k] = 0));
-    S.rows.filter(r => r.DATA === d && r.OP === CORR).forEach(r => { const a = m.get(r.HORA) || (m.set(r.HORA, soma([])), m.get(r.HORA)); HCF.forEach(k => a[k] += r[k]); });
-  }
-  return m;
+function filtrados(incluiNaoLib){ return S.rows.filter(r => (incluiNaoLib || r.lib) && (!S.safra || r.safra === S.safra) && (!S.setor || r.SETOR === S.setor) && (S.janela !== "aberta" || r.janAberta) && libOk(r)); }
+function resumo(l){
+  const n = l.length, o = { n, c6:0, g:0, acesso:0, q:{} };
+  GAT.forEach(x => o.q[x.k] = 0);
+  l.forEach(r => { if (r.ativaC6) o.c6++; if (r.ativaG) o.g++; if (r.FL_PRIMEIRO_ACESSO === 1) o.acesso++; GAT.forEach(x => { if (r.g[x.k]) o.q[x.k]++; }); });
+  o.pC6 = div(o.c6, n); o.pG = div(o.g, n); o.pAc = div(o.acesso, n);
+  const prox = FAIXAS.find(f => (o.pC6 || 0) < f); o.prox = prox; o.falta = prox ? Math.max(0, Math.ceil(prox * n - 1e-9) - o.c6) : 0;
+  o.faixa = FAIXAS.slice().reverse().find(f => (o.pC6 || 0) >= f);
+  return o;
 }
-/* datas de comparacao: D-1 = dia anterior com dados; media = ate 7 dias anteriores com dados */
-function comparacao(d){ const ant = S.datas.filter(x => x < d); return { d1:ant[ant.length - 1] || "", d7:ant.slice(-7) }; }
-/* hora "fechada": em dia passado todas; no dia atual, ate a hora anterior a da atualizacao */
-/* data/hora da atualizacao no horario LOCAL ("aaaa-mm-dd hh:mm:ss"), aceitando texto, data do Excel ou numero serial */
-function atuLocal(v){
-  const p2 = n => String(n).padStart(2, "0");
-  const fmt = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds());
-  if (v instanceof Date) return fmt(v);   /* o Excel converte para data: usa a hora local, nunca UTC */
-  if (typeof v === "number" && isFinite(v)){ const ms = Math.round((v - 25569) * 86400000); const u = new Date(ms); return fmt(new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes(), u.getUTCSeconds())); }
-  const t = clean(v).replace("T", " "); const m = t.match(/^(\d{4})-(\d{2})-(\d{2})[ ](\d{2}):(\d{2})/) || t.match(/^(\d{2})\/(\d{2})\/(\d{4})[ ](\d{2}):(\d{2})/);
-  if (!m) return t;
-  return m[1].length === 4 ? m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5] + ":00" : m[3] + "-" + m[2] + "-" + m[1] + " " + m[4] + ":" + m[5] + ":00";
-}
-/* hora em andamento (nao exibida): no dia de hoje, a menor entre a hora da ultima atualizacao e a hora do relogio */
-function horaAtual(d){
-  const ultimo = d === S.datas[S.datas.length - 1];
-  const hoje = (() => { const n = new Date(), p2 = x => String(x).padStart(2, "0"); return n.getFullYear() + "-" + p2(n.getMonth() + 1) + "-" + p2(n.getDate()); })();
-  let h = 99;
-  if (ultimo && S.atualizado){ const x = +S.atualizado.slice(11, 13); if (isFinite(x)) h = x; }
-  if (d === hoje) h = Math.min(h, new Date().getHours());
-  return h;
-}
-function metaCfg(op){ const c = S.cfg || {}, d = c.metas && c.metas[S.data]; if (d && d[op] != null) return +d[op]; if (c.padrao && c.padrao[op] != null) return +c.padrao[op]; return null; }
-function cfgOp(op){
-  if (op === ABER){ const a = cfgOp(CORR), b = cfgOp(NCOR); return { meta:a.meta + b.meta, hi:a.hi, hf:a.hf }; }
-  const r = S.rows.find(x => x.OP === op && x.DATA === S.data) || S.rows.find(x => x.OP === op) || {};
-  const mc = metaCfg(op);
-  return { meta:mc != null ? mc : (r.META || 0), hi:r.HI || 9, hf:r.HF || 19 };
-}
-async function loadConfig(){
-  if (!sb) return;
-  try { const { data } = await sb.from("painel_config").select("config").eq("painel", PAINEL).maybeSingle(); S.cfg = (data && data.config) || {}; } catch (e){ S.cfg = S.cfg || {}; }
-  refresh();
-}
-async function saveConfig(){ const { error } = await sb.from("painel_config").upsert({ painel:PAINEL, config:S.cfg, atualizado_em:new Date().toISOString() }); if (error) throw error; }
-function renderMetaBar(){
-  const bar = $("#metaBar"); if (!bar) return;
-  if (!S.editMeta){
-    bar.innerHTML = '<b>Metas do dia ' + fD(S.data) + '</b><span class="hint">Abertura ' + fInt(cfgOp(ABER).meta) + ' · Correntista ' + fInt(cfgOp(CORR).meta) + ' · Não Correntista ' + fInt(cfgOp(NCOR).meta) + ' · Ativação ' + fInt(cfgOp("PJ ATIVACAO").meta) + '</span>'
-      + (logged && sb ? '<button class="btn ghost" id="btnMeta">Editar metas do dia</button>' : '');
-    const b = $("#btnMeta"); if (b) b.onclick = () => { S.editMeta = true; renderMetaBar(); };
-    return;
-  }
-  const inp = op => '<label class="hint" style="display:flex;gap:6px;align-items:center">' + OPN[op] + '<input type="number" min="0" class="sel" style="width:90px" data-meta="' + op + '" value="' + cfgOp(op).meta + '"></label>';
-  bar.innerHTML = '<b>Metas do dia ' + fD(S.data) + '</b>' + inp(CORR) + inp(NCOR) + inp("PJ ATIVACAO")
-    + '<label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="metaPadrao"> usar como padrão nos próximos dias</label>'
-    + '<button class="btn primary" id="btnMetaOk">Salvar</button><button class="btn ghost" id="btnMetaCancel">Cancelar</button>';
-  $("#btnMetaCancel").onclick = () => { S.editMeta = false; renderMetaBar(); };
-  $("#btnMetaOk").onclick = async () => {
-    const novo = JSON.parse(JSON.stringify(S.cfg || {})); novo.metas = novo.metas || {}; novo.metas[S.data] = {};
-    document.querySelectorAll("[data-meta]").forEach(i => { novo.metas[S.data][i.dataset.meta] = Math.max(0, +i.value || 0); });
-    if ($("#metaPadrao").checked) novo.padrao = Object.assign({}, novo.metas[S.data]);
-    const ant = S.cfg; S.cfg = novo;
-    try { await saveConfig(); S.editMeta = false; toast("Metas salvas para todos.", "ok"); refresh(); }
-    catch (e){ S.cfg = ant; toast("Não foi possível salvar: " + (e.message || e), "err"); }
-  };
-}
-function resumoOp(op){
-  const d = S.data, cmp = comparacao(d), hAt = horaAtual(d), c = cfgOp(op);
-  const hoje = porHora(d, op), vHoje = Array.from(hoje.values()).reduce((s, a) => s + a.SUCESSO, 0);
-  const fechadas = Array.from(hoje.keys()).filter(h => h < hAt && h >= c.hi && h <= c.hf).length || 0;
-  const totH = c.hf - c.hi + 1, ateH = h => h < hAt;
-  const vFech = Array.from(hoje.entries()).filter(([h]) => ateH(h)).reduce((s, [, a]) => s + a.SUCESSO, 0);
-  const proj = hAt >= 99 ? vHoje : (fechadas ? vFech / fechadas * totH : vHoje);
-  const somaAte = dd => Array.from(porHora(dd, op).entries()).filter(([h]) => hAt >= 99 || h < hAt).reduce((s, [, a]) => s + a.SUCESSO, 0);
-  const d1 = cmp.d1 ? somaAte(cmp.d1) : NaN, m7 = cmp.d7.length ? cmp.d7.reduce((s, dd) => s + somaAte(dd), 0) / cmp.d7.length : NaN;
-  return { op, meta:c.meta, vHoje, proj, ating:div(proj, c.meta), d1, m7, vsD1:div(vFechOuTudo(vHoje, vFech, hAt), d1) - 1, vsM7:div(vFechOuTudo(vHoje, vFech, hAt), m7) - 1, cmp, hAt };
-}
-const vFechOuTudo = (v, vf, h) => h >= 99 ? v : vf;
+const faixaTxt = f => f ? "≥ " + fPct(f, 0) : "< 20%";
 
 /* ================= RENDER ================= */
+const k = (n, v, s) => '<div class="kpi"><div class="n">' + n + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>';
 function refresh(){
-  if (S.view === "acessos"){ if (logged && isAdmin) renderAcessos(); return; }
+  if (S.tab === "acessos"){ if (logged && isAdmin) renderAcessos(); return; }
   if (!S.rows) return;
-  const R = [ABER, CORR, NCOR, "PJ ATIVACAO"].map(resumoOp);
-  renderMetaBar();
-  $("#kpis").style.gridTemplateColumns = "repeat(" + R.length + ",minmax(0,1fr))";
-  $("#kpis").innerHTML = R.map(x => { const at = x.ating, cor = !isFinite(at) ? "var(--ink)" : at >= 1 ? "#1E8449" : at >= 0.85 ? "#D68910" : "#C0392B";
-    const sel = (S.op || ABER) === x.op;
-    return '<div class="kpi" style="min-width:0;' + (sel ? 'box-shadow:inset 0 -3px 0 var(--gold)' : '') + '"><div class="n">' + OPN[x.op] + '</div><div class="v">' + fInt(x.vHoje) + ' <span style="font-size:14px;color:var(--muted)">/ meta ' + fInt(x.meta) + '</span></div>'
-      + '<div class="s">Projeção <b style="color:' + cor + '">' + fInt(x.proj) + ' (' + fPct(at, 0) + ')</b><br>vs D-1 <b style="color:' + corD(x.vsD1) + '">' + fDelta(x.vsD1) + '</b> · vs média 7d <b style="color:' + corD(x.vsM7) + '">' + fDelta(x.vsM7) + '</b>'
-      + (x.hAt < 99 ? '<br><span style="color:var(--muted)">comparação até ' + (x.hAt - 1) + 'h (horas fechadas)</span>' : '') + '</div></div>'; }).join("");
+  const l = filtrados(), R = resumo(l), op = l.filter(r => r.janAberta && !r.ativaG).length;
+  $("#kpis").innerHTML = k("Contas liberadas", fInt(R.n), "STATUS_CONTA liberada")
+    + k("% ativação (FL_ATIVA)", fPct(R.pC6), fInt(R.c6) + " contas com movimento · define a faixa")
+    + k("% com gatilho de R$ 1 mil", fPct(R.pG), fInt(R.g) + " contas bateram pelo menos 1 gatilho")
+    + k("Cash In + PIX · Boleto", fInt(R.q.pix) + " · " + fInt(R.q.bol), fPct(div(R.q.pix, R.n)) + " · " + fPct(div(R.q.bol, R.n)) + " das contas")
+    + k("Cartão · TPV C6 Pay", fInt(R.q.car) + " · " + fInt(R.q.pay), fPct(div(R.q.car, R.n)) + " · " + fPct(div(R.q.pay, R.n)) + " das contas")
+    + k("Primeiro acesso", fPct(R.pAc), fInt(R.acesso) + " contas acessaram o app")
+    + k("Sem gatilho, janela aberta", fInt(op), "contas para trabalhar (aba Oportunidades)");
   const v = $("#view");
-  if (S.view === "hh") v.innerHTML = viewHH();
-  else if (S.view === "acum") v.innerHTML = viewAcum(R);
-  else { v.innerHTML = viewTab(); bindTab(); }
+  if (S.tab === "geral") v.innerHTML = viewGeral(l);
+  else if (S.tab === "gatilhos") v.innerHTML = viewGatilhos(l);
+  else if (S.tab === "setores"){ v.innerHTML = viewSetores(l); bindSetores(); }
+  else if (S.tab === "oport"){ v.innerHTML = viewOport(l); bindOport(); }
+  else { v.innerHTML = viewAnalitico(filtrados()); bindAnalitico(); }
 }
-function viewHH(){
-  const d = S.data, cmp = comparacao(d), hoje = porHora(d, ""), d1 = cmp.d1 ? porHora(cmp.d1, "") : new Map();
-  const m7 = h => cmp.d7.length ? cmp.d7.reduce((s, dd) => s + ((porHora(dd, "").get(h) || {}).SUCESSO || 0), 0) / cmp.d7.length : NaN;
-  /* a hora em andamento so aparece quando fecha (ex.: a linha das 11h entra a partir das 12h) */
-  const hAtual = horaAtual(d), hs = horasDia(d).filter(h => h < hAtual);
-  const H = ["Hora","Discagem","HC logado","HC produtivo","% produtivo","Em pausa","Tempo médio pausa","Alô","% Alô","Contato efetivo","% Contato","CPC","% CPC","Sucesso","% Sucesso","Conv. Alô","D-1","Δ D-1","Média 7d","Δ 7d","Sucesso/HC prod."];
-  const semHC = tot0 => tot0.LOGADO_SEG <= 0;
-  const linha = (rot, a, sD1, sM7, cls) => { const n = cls ? Math.max(1, hs.length) : 1, sh = semHC(a);
-    /* HC = PESSOAS logadas na hora; HC produtivo = HC x % do tempo logado fora de pausa */
-    const pProd = sh ? NaN : div(a.LOGADO_SEG - a.PAUSA_SEG, a.LOGADO_SEG);
-    const hcL = (sh ? a.AGENTES_ATENDENDO : a.AGENTES_LOGADOS) / n, hcP = hcL * pProd;
-    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td><b>' + rot + '</b></td><td>' + fInt(a.DISCAGEM) + '</td><td>' + fInt(hcL) + (sh ? '<span style="color:var(--muted)">*</span>' : '') + '</td><td>' + (sh ? '–' : fInt(hcP)) + '</td><td class="pctcol">' + (sh ? '–' : fPct(pProd, 0)) + '</td>'
-      + '<td>' + (sh ? '–' : fInt(hcL - hcP)) + '</td>'
-      + '<td>' + (sh ? '–' : fHMS(div(a.PAUSA_SEG, a.AGENTES_LOGADOS))) + '</td>'
-      + '<td>' + fInt(a.ALO) + '</td><td class="pctcol">' + fPct(div(a.ALO, a.DISCAGEM), 1) + '</td><td>' + fInt(a.CONTATO_EFETIVO) + '</td><td class="pctcol">' + fPct(div(a.CONTATO_EFETIVO, a.ALO), 1) + '</td>'
-      + '<td>' + fInt(a.CPC) + '</td><td class="pctcol">' + fPct(div(a.CPC, a.CONTATO_EFETIVO), 1) + '</td><td><b>' + fInt(a.SUCESSO) + '</b></td><td class="pctcol">' + fPct(div(a.SUCESSO, a.CONTATO_EFETIVO), 1) + '</td><td class="pctcol">' + fPct(div(a.SUCESSO, a.ALO), 2) + '</td>'
-      + '<td>' + (isFinite(sD1) ? fInt(sD1) : '–') + '</td><td style="color:' + corD(div(a.SUCESSO, sD1) - 1) + '">' + fDelta(div(a.SUCESSO, sD1) - 1) + '</td>'
-      + '<td>' + (isFinite(sM7) ? fDec(sM7, 1) : '–') + '</td><td style="color:' + corD(div(a.SUCESSO, sM7) - 1) + '">' + fDelta(div(a.SUCESSO, sM7) - 1) + '</td><td>' + (sh ? fDec(div(a.SUCESSO, hcL), 2) + '<span style="color:var(--muted)">*</span>' : fDec(div(a.SUCESSO, hcP), 2)) + '</td></tr>'; };
-  /* Total = so as horas exibidas (fechadas); a hora em andamento fica de fora, como as linhas */
-  const tot = soma(hs.map(h => hoje.get(h)).filter(Boolean));
-  const tD1 = hs.reduce((s, h) => s + ((d1.get(h) || {}).SUCESSO || 0), 0), tM7 = hs.reduce((s, h) => s + (m7(h) || 0), 0);
-  return '<div class="card"><h2>Hora a hora · ' + OPN[S.op || ABER] + ' · ' + fD(d) + '</h2>'
-    + '<p class="hint" style="margin-top:0">HC logado = agentes (pessoas) logados na hora; % produtivo = parte do tempo logado fora de pausa; HC produtivo = HC logado × % produtivo; Em pausa = HC logado − HC produtivo (o tempo de pausa convertido em pessoas: logado = produtivo + pausa). Tempo médio pausa = tempo de pausa por agente logado na hora. D-1 = ' + (cmp.d1 ? fD(cmp.d1) : "sem dado") + ' · média 7d = ' + cmp.d7.length + ' dia(s) anteriores com operação.</p>'
-    + '<div style="overflow-x:auto"><table class="x fit"><thead><tr>' + H.map(h => '<th>' + h + '</th>').join("") + '</tr></thead><tbody>'
-    + hs.map(h => linha(h + "h", hoje.get(h), cmp.d1 ? ((d1.get(h) || {}).SUCESSO || 0) : NaN, m7(h))).join("")
-    + linha("Total", tot, cmp.d1 ? tD1 : NaN, tM7, "tot") + '</tbody></table></div>'
-    + '<p class="legend2" style="margin:8px 0 0">% Alô = alô ÷ discagem · % Contato = contato efetivo ÷ alô · % CPC = CPC ÷ contato efetivo · % Sucesso = sucesso ÷ contato efetivo · Conv. Alô = sucesso ÷ alô. Na linha Total, HC é a média por hora.' + (semHC(tot) ? ' <b>* Dia sem tempo logado ainda:</b> a OLOS só envia login e pausa no dia seguinte; enquanto isso, "HC logado" = agentes com atendimento na hora e Sucesso/HC usa esses agentes. HC logado e produtivo aparecem amanhã.' : '') + '</p></div>';
+/* ---------- visao geral: uma linha por safra ---------- */
+function viewGeral(l){
+  const safras = Array.from(new Set(l.map(r => r.safra))).sort();
+  if (!safras.length) return '<div class="card"><h2>Sem contas no filtro</h2></div>';
+  const cards = safras.map(sf => { const ls = l.filter(r => r.safra === sf), R = resumo(ls), fim = fimJanela(sf);
+    const dias = Math.round((new Date(fim + "T12:00:00") - new Date(S.dataBase + "T12:00:00")) / 864e5), aberta = dias >= 0;
+    const barra = Math.min(1, (R.pC6 || 0) / 0.35);
+    const marcas = FAIXAS.map(t => '<i style="position:absolute;left:' + (t / 0.35 * 100) + '%;top:-3px;bottom:-3px;width:2px;background:var(--ink)"></i>').join("");
+    return '<div class="card" style="margin:0"><div class="bar-head"><h2 style="margin:0">Safra ' + esc(fSafra(sf)) + '</h2><span class="pill' + (aberta ? ' ok' : '') + '">' + (aberta ? 'Janela aberta · ' + dias + ' dia(s)' : 'Janela fechada') + '</span></div>'
+      + '<div style="display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 12px">'
+      + '<div><div class="hint" style="margin:0">Contas liberadas</div><div style="font:700 26px/1.1 var(--f-num)">' + fInt(R.n) + '</div></div>'
+      + '<div><div class="hint" style="margin:0">% ativação (FL_ATIVA)</div><div style="font:700 26px/1.1 var(--f-num)">' + fPct(R.pC6) + '</div></div>'
+      + '<div><div class="hint" style="margin:0">% com gatilho</div><div style="font:700 26px/1.1 var(--f-num)">' + fPct(R.pG) + '</div></div>'
+      + '<div><div class="hint" style="margin:0">Primeiro acesso</div><div style="font:700 26px/1.1 var(--f-num)">' + fPct(R.pAc) + '</div></div></div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span>' + fInt(R.c6) + ' ativas de ' + fInt(R.n) + ' · janela até ' + fD(fim) + '</span><span>Faixa atual: <b>' + faixaTxt(R.faixa) + '</b></span></div>'
+      + '<div style="position:relative;height:10px;border-radius:5px;background:var(--panel-2);border:1px solid var(--line)"><div style="height:100%;width:' + (barra * 100) + '%;border-radius:5px;background:var(--teal)"></div>' + marcas + '</div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px"><span>0%</span><span>20% · 25% · 35%</span></div>'
+      + (R.prox ? '<div class="warnbox" style="margin:12px 0 0;border-style:solid;border-color:var(--teal);color:var(--ink)">Faltam <b>' + fInt(R.falta) + ' contas ativas</b> para a faixa de ' + fPct(R.prox, 0) + '.</div>'
+               : '<div class="warnbox" style="margin:12px 0 0">Safra já está na faixa máxima (≥ 35%).</div>')
+      + '<div class="tscroll" style="margin-top:12px"><table class="x"><thead><tr><th>Gatilho</th><th class="num">Contas</th><th class="num">% das contas</th></tr></thead><tbody>'
+      + GAT.map(x => '<tr><td class="name">' + x.nome + '</td><td class="num">' + fInt(R.q[x.k]) + '</td><td class="num">' + fPct(div(R.q[x.k], R.n)) + '</td></tr>').join("") + '</tbody></table></div>'
+      + '</div>'; }).join("");
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin-bottom:16px">' + cards + '</div>'
+    + '<div class="card"><p class="legend2" style="margin:0">Contas liberadas = DT_CONTA_CRIADA preenchida e STATUS_CONTA liberada. % ativação = FL_ATIVA do C6 (qualquer movimento) sobre as contas liberadas da safra, na foto; é o % que define a faixa (20%, 25% e 35%). % com gatilho = contas que bateram pelo menos um gatilho de R$ 1 mil dentro da janela (mês da abertura + mês seguinte).</p></div>';
 }
-function viewAcum(R){
-  const d = S.data, cmp = comparacao(d), ops = opsDe("");
-  const hs = Array.from(new Set(S.rows.filter(r => ops.includes(r.OP)).map(r => r.HORA))).sort((a, b) => a - b).filter(h => h >= 8 && h <= 21);
-  const acum = dd => { let s = 0; const m = new Map(); S.rows.filter(r => r.DATA === dd && ops.includes(r.OP)).forEach(r => m.set(r.HORA, (m.get(r.HORA) || 0) + r.SUCESSO)); return hs.map(h => (s += (m.get(h) || 0))); };
-  const hAt = horaAtual(d), sH = acum(d).map((v, i) => hs[i] < hAt || hAt >= 99 ? v : NaN), s1 = cmp.d1 ? acum(cmp.d1) : [];
-  const s7 = cmp.d7.length ? hs.map((h, i) => cmp.d7.reduce((s, dd) => s + acum(dd)[i], 0) / cmp.d7.length) : [];
-  const meta = ops.reduce((s, o) => s + cfgOp(o).meta, 0), c = cfgOp(ops[0]);
-  const sMeta = hs.map(h => h < c.hi ? 0 : Math.min(1, (h - c.hi + 1) / (c.hf - c.hi + 1)) * meta);
-  const W = 1100, H = 340, pl = 50, pr = 120, pt = 16, pb = 34, cw = W - pl - pr, ch = H - pt - pb;
-  const mx = Math.max(meta, ...sH.filter(isFinite), ...s1, ...s7) * 1.08 || 1;
-  const X = i => pl + cw * i / Math.max(1, hs.length - 1), Y = v => pt + ch - ch * v / mx;
-  let svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Vendas acumuladas no dia">';
-  for (let g = 0; g <= 4; g++){ const y = pt + ch - ch * g / 4; svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="' + cssv("--line") + '"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + fInt(mx * g / 4) + '</text>'; }
-  hs.forEach((h, i) => svg += '<text x="' + X(i) + '" y="' + (H - 12) + '" text-anchor="middle">' + h + 'h</text>');
-  const linha = (arr, cor, w, dash, rot) => { const p = arr.map((v, i) => isFinite(v) ? X(i).toFixed(1) + "," + Y(v).toFixed(1) : null).filter(Boolean); if (!p.length) return;
-    svg += '<polyline fill="none" stroke="' + cor + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' points="' + p.join(" ") + '"/>';
-    const last = p[p.length - 1].split(","); svg += '<text x="' + (+last[0] + 8) + '" y="' + (+last[1] + 4) + '" style="font-weight:700;fill:' + cor + '">' + rot + '</text>'; };
-  linha(sMeta, cssv("--muted"), 2, "6 5", "Ritmo da meta"); linha(s7, "#D68910", 2, "", "Média 7d"); linha(s1, "#2E86C1", 2, "", "D-1"); linha(sH, "#1E8449", 3.5, "", "Hoje");
-  svg += '</svg>';
-  return '<div class="card"><h2>Vendas acumuladas no dia · ' + OPN[S.op || ABER] + ' · ' + fD(d) + '</h2><p class="hint" style="margin-top:0">Hoje × D-1 × média dos últimos 7 dias com operação, e o ritmo linear da meta (' + fInt(meta) + ' vendas de ' + c.hi + 'h a ' + c.hf + 'h).</p>' + svg + '</div>';
+/* ---------- gatilhos: safra x gatilho e evolucao por foto ---------- */
+function viewGatilhos(l){
+  const safras = Array.from(new Set(l.map(r => r.safra))).sort();
+  const lin = safras.map(sf => { const R = resumo(l.filter(r => r.safra === sf));
+    return '<tr><td class="name">' + esc(fSafra(sf)) + '</td><td class="num">' + fInt(R.n) + '</td><td class="num">' + fPct(R.pC6) + '</td><td class="num"><b>' + fPct(R.pG) + '</b></td>'
+      + GAT.map(x => '<td class="num">' + fInt(R.q[x.k]) + ' · ' + fPct(div(R.q[x.k], R.n)) + '</td>').join("") + '</tr>'; }).join("");
+  const T = resumo(l);
+  const tab = '<div class="card"><h2>Gatilhos por safra · foto de ' + fD(S.dataBase) + '</h2><div class="tscroll"><table class="x"><thead><tr><th>Safra</th><th class="num">Contas liberadas</th><th class="num">% ativação</th><th class="num">% com gatilho</th>'
+    + GAT.map(x => '<th class="num">' + x.nome + '</th>').join("") + '</tr></thead><tbody>' + lin
+    + '<tr class="tot"><td class="name"><b>Total</b></td><td class="num"><b>' + fInt(T.n) + '</b></td><td class="num"><b>' + fPct(T.pC6) + '</b></td><td class="num"><b>' + fPct(T.pG) + '</b></td>'
+    + GAT.map(x => '<td class="num"><b>' + fInt(T.q[x.k]) + ' · ' + fPct(div(T.q[x.k], T.n)) + '</b></td>').join("") + '</tr></tbody></table></div>'
+    + '<p class="legend2" style="margin:8px 0 0">Cash In + PIX forte = cash in de R$ 1 mil e chave PIX forte · Boleto = emissão de R$ 1 mil · Cartão = cartão ativo com gasto de R$ 1 mil no crédito (o arquivo não traz débito) · TPV C6 Pay = TPV de R$ 1 mil no mês. A data do gatilho é a primeira foto em que ele aparece.</p></div>';
+  /* evolucao por foto (saida 2) */
+  let evo = "";
+  const E = S.evo.filter(e => (!S.safra || e.SAFRA === S.safra));
+  if (E.length){
+    const fotos = Array.from(new Set(E.map(e => e.DATA_BASE))).sort(), sfs = Array.from(new Set(E.map(e => e.SAFRA))).sort();
+    const cel = (f, sf) => { const e = E.find(x => x.DATA_BASE === f && x.SAFRA === sf); return e ? '<td class="num">' + fPct(div(e.ATIVAS_C6, e.CONTAS)) + '<br><span class="hint" style="margin:0">gatilho ' + fPct(div(e.ATIVAS_GATILHO, e.CONTAS)) + '</span></td>' : '<td class="num" style="color:var(--muted)">·</td>'; };
+    evo = '<div class="card"><h2>Evolução por foto</h2><p class="hint" style="margin-top:0">% ativação (FL_ATIVA) e % com gatilho de cada safra em cada foto da Visão Cliente.</p><div class="tscroll"><table class="x"><thead><tr><th>Safra</th>'
+      + fotos.map(f => '<th class="num">' + fD(f) + '</th>').join("") + '</tr></thead><tbody>'
+      + sfs.map(sf => '<tr><td class="name">' + esc(fSafra(sf)) + '</td>' + fotos.map(f => cel(f, sf)).join("") + '</tr>').join("") + '</tbody></table></div>'
+      + '<p class="legend2" style="margin:8px 0 0">O filtro de setor não se aplica a esta tabela (ela vem consolidada por safra).</p></div>';
+  } else evo = '<div class="card"><p class="hint" style="margin:0">Base sem a saída 2 da query (evolução por foto).</p></div>';
+  return tab + evo;
 }
-function viewTab(){
-  const d = S.data, rows = S.tab.filter(r => r.DATA === d && daOp(r));
-  if (!rows.length) return '<div class="card"><h2>Sem tabulações para ' + fD(d) + '</h2><p class="hint">Inclua no arquivo exportado uma aba com a tabela dbo.C6_CXPJ_HORA_HORA_TAB do dia (colunas DATA_REF, HORA, OPERACAO, TIPO, STATUS, QTD, TEMPO_FALADO_SEG).</p></div>';
-  const hAtual = horaAtual(d), hs = Array.from(new Set(rows.map(r => r.HORA))).sort((a, b) => a - b).filter(h => h < hAtual);
-  const st = new Map(); rows.forEach(r => { const k = r.TIPO + "|" + r.STATUS; const a = st.get(k) || (st.set(k, { tipo:r.TIPO, status:r.STATUS, tot:0, tempo:0, h:{} }), st.get(k)); a.tot += r.QTD; a.tempo += r.TEMPO; a.h[r.HORA] = (a.h[r.HORA] || 0) + r.QTD; });
-  const L = Array.from(st.values()), T = L.reduce((s2, a) => s2 + a.tot, 0);
-  const totH = {}; hs.forEach(h => totH[h] = L.reduce((s2, a) => s2 + (a.h[h] || 0), 0));
-  const pct = S.tabModo === "pct";
-  /* valor de cada celula no modo escolhido (numero ou % do total da coluna) */
-  const val = (a, k) => k === "tipo" ? a.tipo : k === "status" ? a.status : k === "tot" ? (pct ? div(a.tot, T) : a.tot) : k === "tma" ? div(a.tempo, a.tot)
-    : (pct ? div(a.h[k] || 0, totH[k]) : (a.h[k] || 0));
-  const K = S.tabSort.k, D = S.tabSort.d;
-  L.sort((x, y) => { const vx = val(x, K), vy = val(y, K);
-    if (typeof vx === "string") return D * vx.localeCompare(vy, "pt-BR"); return D * ((isFinite(vx) ? vx : -1) - (isFinite(vy) ? vy : -1)); });
-  const fmtV = v => pct ? fPct(v, 1) : fInt(v);
-  const th = (k, t, left) => '<th class="sort" data-k="' + k + '" style="cursor:pointer' + (left ? ';text-align:left' : '') + '">' + t + (K === k ? (D > 0 ? " ▲" : " ▼") : "") + '</th>';
-  return '<div class="card"><div class="bar-head"><h2 style="margin:0">Tabulações por hora · ' + OPN[S.op || ABER] + ' · ' + fD(d) + '</h2>'
-    + '<div class="seg" id="tabModo"><button data-v="n"' + (!pct ? ' class="on"' : '') + '>Número</button><button data-v="pct"' + (pct ? ' class="on"' : '') + '>%</button></div></div>'
-    + '<p class="hint" style="margin-top:0">Clique no título da coluna para ordenar. Em %, cada hora mostra a participação da tabulação no total daquela hora; a coluna Total mostra a participação no dia.</p>'
-    + '<div style="overflow-x:auto"><table class="x fit"><thead><tr>' + th("tipo", "Tipo", true) + th("status", "Tabulação", true) + hs.map(h => th(h, h + "h")).join("") + th("tot", "Total") + th("tma", "TMA") + '</tr></thead><tbody>'
-    + L.map(a => '<tr><td style="text-align:left;color:var(--muted)">' + esc(a.tipo) + '</td><td class="nm" style="text-align:left"><span title="' + esc(a.status) + '">' + esc(a.status) + '</span></td>'
-      + hs.map(h => '<td>' + ((a.h[h] || 0) ? fmtV(val(a, h)) : '·') + '</td>').join("") + '<td><b>' + fmtV(val(a, "tot")) + '</b></td><td>' + fMS(div(a.tempo, a.tot)) + '</td></tr>').join("")
-    + '<tr class="tot"><td colspan="2" style="text-align:left"><b>Total</b></td>' + hs.map(h => '<td><b>' + (pct ? fPct(1, 0) : fInt(totH[h])) + '</b></td>').join("") + '<td><b>' + (pct ? fPct(1, 0) : fInt(T)) + '</b></td><td>' + fMS(div(L.reduce((s2, a) => s2 + a.tempo, 0), T)) + '</td></tr>'
-    + '</tbody></table></div></div>';
+/* ---------- setores (macro-setor de CNAE) ---------- */
+function viewSetores(l){
+  const m = new Map(); l.forEach(r => (m.get(r.SETOR) || m.set(r.SETOR, []).get(r.SETOR)).push(r));
+  const T = resumo(l);
+  const lin = Array.from(m.entries()).map(([s, ls]) => ({ s, R:resumo(ls) })).sort((a, b) => a.s.localeCompare(b.s));
+  if (!S.setorSel || !m.has(S.setorSel)) S.setorSel = lin.length ? lin.slice().sort((a, b) => b.R.n - a.R.n)[0].s : "";
+  const row = (nome, R, sel, tot) => '<tr' + (tot ? ' class="tot"' : sel ? ' style="background:var(--teal-soft)"' : '') + (tot ? '' : ' data-set="' + esc(nome) + '" style="cursor:pointer' + (sel ? ';background:var(--teal-soft)' : '') + '"') + '><td class="name">' + (tot ? '<b>Total</b>' : esc(nome)) + '</td><td class="num">' + fInt(R.n) + '</td><td class="num">' + fPct(div(R.n, T.n)) + '</td><td class="num"><b>' + fPct(R.pC6) + '</b></td><td class="num">' + fPct(R.pG) + '</td>'
+    + GAT.map(x => '<td class="num">' + fPct(div(R.q[x.k], R.n)) + '</td>').join("") + '<td class="num">' + fPct(R.pAc) + '</td></tr>';
+  const head = t => '<thead><tr><th>' + t + '</th><th class="num">Contas</th><th class="num">% das contas</th><th class="num">% ativação</th><th class="num">% com gatilho</th>' + GAT.map(x => '<th class="num">' + x.nome + '</th>').join("") + '<th class="num">Primeiro acesso</th></tr></thead>';
+  const tab = '<div class="card"><h2>Ativação por setor (CNAE agrupado)</h2><p class="hint" style="margin-top:0">Clique no setor para abrir o detalhe por CNAE.</p><div class="tscroll"><table class="x">' + head("Setor") + '<tbody>'
+    + lin.map(x => row(x.s, x.R, x.s === S.setorSel)).join("") + row("", T, false, true) + '</tbody></table></div></div>';
+  const det = new Map(); (m.get(S.setorSel) || []).forEach(r => { const c = r.CNAE_FISCAL ? r.CNAE_FISCAL + (r.NM_CNAE ? " - " + r.NM_CNAE : "") : "Sem CNAE"; (det.get(c) || det.set(c, []).get(c)).push(r); });
+  const dl = Array.from(det.entries()).map(([c, ls]) => ({ c, R:resumo(ls) })).sort((a, b) => b.R.n - a.R.n);
+  const tabDet = '<div class="card"><h2>' + esc(S.setorSel) + ' · por CNAE</h2><div class="tscroll tall"><table class="x">' + head("CNAE") + '<tbody>'
+    + dl.map(x => '<tr><td class="name" style="white-space:normal;max-width:520px">' + esc(x.c) + '</td><td class="num">' + fInt(x.R.n) + '</td><td class="num">' + fPct(div(x.R.n, T.n)) + '</td><td class="num"><b>' + fPct(x.R.pC6) + '</b></td><td class="num">' + fPct(x.R.pG) + '</td>'
+      + GAT.map(g => '<td class="num">' + fPct(div(x.R.q[g.k], x.R.n)) + '</td>').join("") + '<td class="num">' + fPct(x.R.pAc) + '</td></tr>').join("") + '</tbody></table></div></div>';
+  return tab + tabDet;
 }
-function bindTab(){
-  const m = $("#tabModo"); if (m) m.onclick = e => { const b = e.target.closest("button"); if (b){ S.tabModo = b.dataset.v; refresh(); } };
-  document.querySelectorAll("#view th.sort").forEach(t => t.onclick = () => { const k = isNaN(+t.dataset.k) ? t.dataset.k : +t.dataset.k;
-    if (S.tabSort.k === k) S.tabSort.d *= -1; else { S.tabSort.k = k; S.tabSort.d = (k === "tipo" || k === "status") ? 1 : -1; } refresh(); });
+function bindSetores(){ document.querySelectorAll("#view [data-set]").forEach(tr => tr.onclick = () => { S.setorSel = tr.dataset.set; refresh(); }); }
+
+/* ---------- oportunidades: cada objetivo traz o valor atual do que falta ---------- */
+const falta = v => Math.max(0, 1000 - (v || 0));
+const gatTxt = r => GAT.filter(x => r.g[x.k]).map(x => x.nome).join(", ") || "nenhum";
+const faltaTxt = r => GAT.filter(x => !r.g[x.k]).map(x => x.nome).join(", ") || "nenhum";
+const OP = [
+  { k:"ativ", nome:"Conta sem gatilho de R$ 1 mil", f:r => !r.ativaG,
+    cols:[["Movimento (FL_ATIVA)", r => r.ativaC6 ? "Sim" : "Não"], ["Cash in atual", r => r.VL_CASH_IN, "R"], ["Spending crédito", r => r.spendJan, "R"], ["Boleto emitido", r => r.VL_EMISSAO_BOLETO, "R"], ["TPV C6 Pay", r => r.tpvJan, "R"]] },
+  { k:"pixsc", nome:"Chave PIX forte sem cash in de R$ 1.000", f:r => !r.g.pix && r.CADASTRO_CHAVEPIXFORTE === 1 && r.FL_CASH_IN_MAIOR_1000 !== 1,
+    cols:[["Cash in atual", r => r.VL_CASH_IN, "R"], ["Falta para R$ 1.000", r => falta(r.VL_CASH_IN), "R"], ["Tipo da chave PIX", r => r.TIPO_CHAVEPIX], ["Cadastro da chave", r => fD(r.DT_CADASTRO_CHAVEPIX)]] },
+  { k:"cashsp", nome:"Cash in ≥ R$ 1.000 sem chave PIX forte", f:r => !r.g.pix && r.FL_CASH_IN_MAIOR_1000 === 1 && r.CADASTRO_CHAVEPIXFORTE !== 1,
+    cols:[["Cash in atual", r => r.VL_CASH_IN, "R"], ["Chave PIX forte", r => r.CADASTRO_CHAVEPIXFORTE === 1 ? "Sim" : "Não"], ["Tipo da chave PIX", r => r.TIPO_CHAVEPIX || "sem chave"]] },
+  { k:"cashp", nome:"Cash in entre R$ 1 e R$ 999", f:r => !r.g.pix && r.FL_CASH_IN_MAIOR_0 === 1 && r.FL_CASH_IN_MAIOR_1000 !== 1,
+    cols:[["Cash in atual", r => r.VL_CASH_IN, "R"], ["Falta para R$ 1.000", r => falta(r.VL_CASH_IN), "R"], ["Chave PIX forte", r => r.CADASTRO_CHAVEPIXFORTE === 1 ? "Sim" : "Não"]] },
+  { k:"card", nome:"Cartão ativo sem spending de R$ 1.000", f:r => !r.g.car && r.CARTAO_ATIVO === 1,
+    cols:[["Spending crédito no mês (M0)", r => r.spend0, "R"], ["Spending mês anterior (M1)", r => r.m1ok ? r.spend1 : null, "R"], ["Spending na janela", r => r.spendJan, "R"], ["Falta para R$ 1.000", r => falta(r.spendJan), "R"]] },
+  { k:"bolp", nome:"Boleto emitido abaixo de R$ 1.000", f:r => !r.g.bol && r.FL_EMISSAO_BOLETO_MAIOR_0 === 1,
+    cols:[["Boleto emitido atual", r => r.VL_EMISSAO_BOLETO, "R"], ["Falta para R$ 1.000", r => falta(r.VL_EMISSAO_BOLETO), "R"]] },
+  { k:"pay", nome:"C6 Pay entregue sem TPV de R$ 1.000", f:r => !r.g.pay && r.FL_ENTREGA_C6PAY === 1,
+    cols:[["TPV no mês (M0)", r => r.tpv0, "R"], ["TPV mês anterior (M1)", r => r.m1ok ? r.tpv1 : null, "R"], ["TPV na janela", r => r.tpvJan, "R"], ["Falta para R$ 1.000", r => falta(r.tpvJan), "R"]] },
+  { k:"acesso", nome:"Conta liberada sem primeiro acesso", f:r => r.FL_PRIMEIRO_ACESSO !== 1,
+    cols:[["Abertura", r => fD(r.DT_CONTA_CRIADA)], ["Dias desde a abertura", r => Math.round((new Date(S.dataBase + "T12:00:00") - new Date(r.DT_CONTA_CRIADA + "T12:00:00")) / 864e5), "N"], ["Status do lead", r => r.STATUS_LEAD]] }
+];
+const fonteTxt = f => ({ "CRM - VENDA":"CRM (venda)", "CRM - ATENDIMENTO":"CRM (atendimento)", "MAILING - SOCIO 1":"Mailing (sócio 1)", "SEM TELEFONE":"sem telefone" })[f] || f || "";
+const fCel = (v, t) => v == null || v === "" ? '<span style="color:var(--muted)">–</span>' : t === "R" ? fR(v) : t === "N" ? fInt(v) : esc(v);
+function viewOport(l){
+  const ab = l.filter(r => r.janAberta);
+  const res = OP.map(o => ({ o, l:ab.filter(o.f) })); S._oport = res;
+  const sel = res.find(x => x.o.k === S.oport) || res[0];
+  const tab = '<div class="tscroll"><table class="x"><thead><tr><th>Objetivo</th><th class="num">Contas</th><th class="num">% das contas em janela</th><th></th></tr></thead><tbody>'
+    + res.map(x => '<tr' + (x === sel ? ' class="tot"' : '') + '><td class="name" style="white-space:normal;max-width:none">' + esc(x.o.nome) + '</td><td class="num"><b>' + fInt(x.l.length) + '</b></td><td class="num">' + fPct(div(x.l.length, ab.length)) + '</td><td><button class="btn ghost" data-op="' + x.o.k + '" style="padding:3px 10px;font-size:12px">Ver lista</button></td></tr>').join("")
+    + '</tbody></table></div>';
+  const fixas = [["Safra", r => fSafra(r.safra)], ["CNPJ", r => r.CD_CPF_CNPJ], ["Cliente", r => r.NOME_CLIENTE], ["Sócio master", r => r.NOME_DO_MASTER], ["Telefone atendimento", r => r.TELEFONE_ATENDIMENTO], ["Fonte do telefone", r => fonteTxt(r.FONTE_TELEFONE)], ["Telefone C6", r => r.TELEFONE_APP || r.TELEFONE], ["Setor", r => r.SETOR]];
+  const fim = [["Gatilhos que já bateu", r => gatTxt(r)], ["Janela até", r => fD(r.fim)], ["Dias restantes", r => r.diasJan, "N"]];
+  const C = fixas.concat(sel.o.cols, fim);
+  const ord = sel.o.cols.find(c => c[2] === "R");
+  const linhas = sel.l.slice().sort((a, b) => ord ? (ord[1](b) || 0) - (ord[1](a) || 0) : a.diasJan - b.diasJan);
+  const lista = '<div class="tscroll tall"><table class="x"><thead><tr>' + C.map(c => '<th' + (c[2] ? ' class="num"' : '') + '>' + c[0] + '</th>').join("") + '</tr></thead><tbody>'
+    + linhas.slice(0, 3000).map(r => '<tr>' + C.map((c, i) => '<td class="' + (c[2] ? "num" : i === 2 || i === 3 ? "name" : "") + '">' + fCel(c[1](r), c[2]) + '</td>').join("") + '</tr>').join("")
+    + '</tbody></table></div>';
+  return '<div class="card"><h2>Oportunidades nas safras com janela aberta</h2><p class="hint" style="margin-top:0">Contas liberadas que ainda podem bater um gatilho antes de fechar a janela. Cada lista mostra o valor atual do objetivo e quanto falta.</p>' + tab + '</div>'
+    + '<div class="card"><div class="bar-head"><h2 style="margin:0">' + esc(sel.o.nome) + ' · ' + fInt(sel.l.length) + ' contas</h2><button class="btn ghost" id="btnOpXlsx">Baixar lista em Excel</button></div>' + lista + '</div>';
 }
-const fHMS = s => { if (!isFinite(s)) return "–"; s = Math.round(s); const p2 = x => String(x).padStart(2, "0"); return p2(Math.floor(s / 3600)) + ":" + p2(Math.floor(s % 3600 / 60)) + ":" + p2(s % 60); };
-const fMS = s => { if (!isFinite(s)) return "–"; s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-$("#btnXlsx").onclick = () => {
-  if (!S.rows) return;
-  const out = S.rows.filter(r => r.DATA === S.data && daOp(r)).map(r => ({ Data:r.DATA, Hora:r.HORA, "Operação":OPN[r.OP], Discagem:r.DISCAGEM, "HC logado":+(r.LOGADO_SEG / 3600).toFixed(2), "HC produtivo":+((r.LOGADO_SEG - r.PAUSA_SEG) / 3600).toFixed(2),
-    "Agentes logados":r.AGENTES_LOGADOS, "Alô":r.ALO, "Contato efetivo":r.CONTATO_EFETIVO, CPC:r.CPC, Sucesso:r.SUCESSO }));
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(out), "Hora a hora"); XLSX.writeFile(wb, "Hora_Hora_C6_CXPJ_" + S.data + ".xlsx");
-};
+function bindOport(){
+  document.querySelectorAll("#view [data-op]").forEach(b => b.onclick = () => { S.oport = b.dataset.op; refresh(); });
+  const bx = $("#btnOpXlsx"); if (bx) bx.onclick = () => { const sel = (S._oport || []).find(x => x.o.k === S.oport) || S._oport[0];
+    const out = sel.l.map(r => { const o = { Safra:fSafra(r.safra), CNPJ:r.CD_CPF_CNPJ, Cliente:r.NOME_CLIENTE, "Sócio master":r.NOME_DO_MASTER, "Telefone atendimento":r.TELEFONE_ATENDIMENTO, "Fonte do telefone":fonteTxt(r.FONTE_TELEFONE), "Telefone C6":r.TELEFONE, "Telefone app":r.TELEFONE_APP, Setor:r.SETOR, CNAE:r.CNAE_FISCAL, "Descrição CNAE":r.NM_CNAE };
+      sel.o.cols.forEach(c => { const v = c[1](r); o[c[0]] = v == null ? "" : v; });
+      o["Gatilhos que já bateu"] = gatTxt(r); o["Gatilhos que faltam"] = faltaTxt(r); o["Janela até"] = fD(r.fim); o["Dias restantes"] = r.diasJan; return o; });
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(out), "Oportunidade"); XLSX.writeFile(wb, "Ativacao_" + sel.o.k + "_" + S.dataBase + ".xlsx"); };
+}
+/* ---------- analitico ---------- */
+const ACOLS = [["safra","Safra"],["NOME_CLIENTE","Cliente"],["CD_CPF_CNPJ","CNPJ"],["TELEFONE_ATENDIMENTO","Telefone atendimento"],["FONTE_TELEFONE","Fonte do telefone"],["telC6","Telefone C6"],["prodTxt","Produtos liberados"],["SETOR","Setor"],["DT_CONTA_CRIADA","Abertura"],["FL_PRIMEIRO_ACESSO","1º acesso"],["ativaC6","Movimento"],
+  ["pix","Gatilho PIX"],["bol","Gatilho boleto"],["car","Gatilho cartão"],["pay","Gatilho C6 Pay"],["VL_CASH_IN","Cash in"],["spendJan","Spending"],["VL_EMISSAO_BOLETO","Boleto emitido"],["tpvJan","TPV"],["diasJan","Dias de janela"]];
+const VAL_R = new Set(["VL_CASH_IN","spendJan","VL_EMISSAO_BOLETO","tpvJan"]);
+function viewAnalitico(l){
+  const b = S.busca.toLowerCase();
+  l = l.filter(r => !b || (r.NOME_CLIENTE + " " + r.CD_CPF_CNPJ + " " + r.NOME_DO_MASTER).toLowerCase().includes(b));
+  const K = S.sortK, D = S.sortD, val = (r, k) => GAT.some(g => g.k === k) ? (r.g[k] ? 1 : 0) : k === "ativaC6" ? (r.ativaC6 ? 1 : 0) : r[k];
+  l.sort((x, y) => { const a = val(x, K), c = val(y, K); return typeof a === "string" || typeof c === "string" ? D * String(a || "").localeCompare(String(c || "")) : D * ((a || 0) - (c || 0)); });
+  const ck = v => v ? '<span style="color:#2E7D32;font-weight:700">✓</span>' : '<span style="color:var(--muted)">·</span>';
+  const cell = (r, k) => GAT.some(g => g.k === k) ? ck(r.g[k]) : k === "safra" ? esc(fSafra(r.safra)) : k === "ativaC6" ? ck(r.ativaC6) : k === "FL_PRIMEIRO_ACESSO" ? ck(r.FL_PRIMEIRO_ACESSO === 1)
+    : k === "FONTE_TELEFONE" ? esc(fonteTxt(r.FONTE_TELEFONE)) : k === "DT_CONTA_CRIADA" ? fD(r.DT_CONTA_CRIADA) : VAL_R.has(k) ? fCel(r[k], "R") : k === "diasJan" ? (r.janAberta ? fInt(r.diasJan) : '<span style="color:var(--muted)">fechada</span>') : esc(r[k]);
+  return '<div class="card"><div class="bar-head"><div><h2 style="margin:0">Analítico por conta · ' + fInt(l.length) + ' contas</h2><p class="hint" style="margin:0">Clique no título da coluna para ordenar. Spending e TPV = mês da foto + mês anterior, quando dentro da janela. Produtos liberados: só com a conta liberada (cartão de crédito = limite do cartão; boleto e C6 Pay = elegibilidade do C6; limite da conta = limite > 0). Contas desativadas e bloqueadas não entram no painel.</p></div><div style="display:flex;gap:8px"><input type="search" id="busca" class="sel" placeholder="Buscar cliente, CNPJ ou sócio" value="' + esc(S.busca) + '"><button class="btn ghost" id="btnAnXlsx">Baixar Excel</button></div></div>'
+    + '<div class="tscroll tall"><table class="x"><thead><tr>' + ACOLS.map(([k, h]) => '<th class="sort' + (VAL_R.has(k) || k === "diasJan" ? ' num' : '') + '" data-k="' + k + '" style="cursor:pointer">' + h + (S.sortK === k ? (S.sortD > 0 ? " ▲" : " ▼") : "") + '</th>').join("") + '</tr></thead><tbody>'
+    + l.slice(0, 3000).map(r => '<tr>' + ACOLS.map(([k]) => '<td class="' + (k === "NOME_CLIENTE" || k === "SETOR" || k === "prodTxt" || k === "FONTE_TELEFONE" ? "name" : VAL_R.has(k) || k === "diasJan" ? "num" : "") + '">' + cell(r, k) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>'
+    + (l.length > 3000 ? '<p class="hint">Mostrando 3.000 de ' + fInt(l.length) + ' contas; o Excel traz todas.</p>' : '') + '</div>';
+}
+function bindAnalitico(){
+  document.querySelectorAll("#view th.sort").forEach(th => th.onclick = () => { const k = th.dataset.k; if (S.sortK === k) S.sortD *= -1; else { S.sortK = k; S.sortD = ["safra","NOME_CLIENTE","CD_CPF_CNPJ","TELEFONE_ATENDIMENTO","FONTE_TELEFONE","telC6","STATUS_CONTA","prodTxt","SETOR","diasJan"].includes(k) ? 1 : -1; } refresh(); });
+  const bs = $("#busca"); if (bs){ bs.oninput = e => { S.busca = e.target.value; const pos = e.target.selectionStart; refresh(); const n = $("#busca"); if (n){ n.focus(); n.setSelectionRange(pos, pos); } }; }
+  const bx = $("#btnAnXlsx"); if (bx) bx.onclick = () => {
+    const out = filtrados().map(r => ({ Safra:fSafra(r.safra), CNPJ:r.CD_CPF_CNPJ, Cliente:r.NOME_CLIENTE, "Sócio master":r.NOME_DO_MASTER, "Telefone atendimento":r.TELEFONE_ATENDIMENTO, "Fonte do telefone":fonteTxt(r.FONTE_TELEFONE), "Telefone C6":r.TELEFONE, "Telefone app":r.TELEFONE_APP, Origem:r.BASE_ORIGEM, "Status da conta":r.STATUS_CONTA, "Produtos liberados":r.prodTxt,
+      "Cartão de crédito liberado":r.prod.car ? "Sim" : "Não", "Boleto liberado":r.prod.bol ? "Sim" : "Não", "C6 Pay liberada":r.prod.pay ? "Sim" : "Não", "Limite da conta liberado":r.prod.lim ? "Sim" : "Não",
+      "PIX (chave forte pendente)":r.pixPend ? "Sim" : "Não", "Limite do cartão":r.LIMITE_CARTAO || 0, "Limite da conta":r.LIMITE_CONTA || 0,
+      Setor:r.SETOR, CNAE:r.CNAE_FISCAL, "Descrição CNAE":r.NM_CNAE, Abertura:fD(r.DT_CONTA_CRIADA), "Primeiro acesso":r.FL_PRIMEIRO_ACESSO === 1 ? "Sim" : "Não", "Movimento (FL_ATIVA)":r.ativaC6 ? "Sim" : "Não",
+      "Cash In + PIX forte":r.g.pix ? fD(r.DT_G_PIX) : "", Boleto:r.g.bol ? fD(r.DT_G_BOLETO) : "", "Cartão":r.g.car ? fD(r.DT_G_CARTAO) : "", "TPV C6 Pay":r.g.pay ? fD(r.DT_G_C6PAY) : "",
+      "Cash in":r.VL_CASH_IN || 0, "Spending crédito M0":r.spend0, "Spending crédito M1":r.spend1, "Boleto emitido":r.VL_EMISSAO_BOLETO || 0, "TPV M0":r.tpv0, "TPV M1":r.tpv1, "Janela até":fD(r.fim) }));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(out), "Analitico"); XLSX.writeFile(wb, "Ativacao_C6_CXPJ_" + S.dataBase + ".xlsx"); };
+}
 
 /* ================= ARQUIVO / SUPABASE ================= */
 async function handleFile(file, persist){
@@ -771,7 +896,7 @@ async function aoLogar(session){
 }
 async function syncBase(silent){
   const { data, error } = await sb.from("painel_base_meta").select("*").eq("painel", PAINEL).maybeSingle();
-  if (error || !data){ if (!S.rows) showEmpty(isAdmin ? "Carregue a primeira base" : "Nenhuma base publicada ainda", isAdmin ? '<p style="color:var(--muted)">Exporte <b>dbo.C6_CXPJ_HORA_HORA</b> (hoje e os 8 dias anteriores, com a meta) e, se quiser, uma 2ª aba com <b>dbo.C6_CXPJ_HORA_HORA_TAB</b>, e use <b>Atualizar base</b>.</p>' : ""); return; }
+  if (error || !data){ if (!S.rows) showEmpty(isAdmin ? "Carregue a primeira base" : "Nenhuma base publicada ainda", isAdmin ? '<p style="color:var(--muted)">Use <b>Atualizar base</b> e escolha o Excel com as saídas 1 e 2 da query <b>C6_CXPJ_ATIVACAO_PAINEL</b>.</p>' : ""); return; }
   const m = toMeta(data); if (m.path === S.loadedAsset){ S.meta = m; renderMeta(); return; }
   try { const dl = await sb.storage.from(BUCKET).download(m.path); if (dl.error) throw dl.error;
     S.loadedAsset = m.path; load(JSON.parse(await dl.data.text()), m); if (silent) toast("Base atualizada.", "ok"); }
@@ -790,6 +915,37 @@ $("#btnLogout").onclick = () => sb.auth.signOut();
   const { data } = await sb.auth.getSession(); await aoLogar(data && data.session);
   setInterval(() => { if (logged && document.visibilityState === "visible") syncBase(true); }, 2 * 60 * 1000);
 })();
+})();
+</script>
+<script>
+/* tema C6: numeros que sobem e barras no % das tabelas do funil */
+(() => {
+  const red = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const parse = t => { const m = t.match(/^([^\d-]*)(-?[\d.]+(?:,\d+)?)(.*)$/); if (!m) return null;
+    const dec = (m[2].split(",")[1] || "").length; return { pre:m[1], v:parseFloat(m[2].replace(/\./g, "").replace(",", ".")), dec, suf:m[3] }; };
+  const fmt = (v, dec) => v.toLocaleString("pt-BR", { minimumFractionDigits:dec, maximumFractionDigits:dec });
+  function countUp(el){
+    if (el.dataset.anim) return; const t = el.textContent.trim(); if (el.dataset.c6 === t) return; el.dataset.c6 = t;
+    const p = parse(t); if (!p || red || !isFinite(p.v)) return;
+    el.dataset.anim = "1";
+    const t0 = performance.now(), dur = 700;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = p.pre + fmt(p.v * e, p.dec) + p.suf; if (k < 1) requestAnimationFrame(step); else { el.textContent = t; delete el.dataset.anim; } };
+    requestAnimationFrame(step);
+  }
+  function bars(root){
+    root.querySelectorAll("table.funil").forEach(tb => {
+      const ths = Array.from(tb.querySelectorAll("thead tr:last-child th")); const i = ths.findIndex(th => /^%/.test(th.textContent.trim()));
+      if (i < 0) return;
+      tb.querySelectorAll("tbody tr").forEach(tr => { const td = tr.children[i]; if (!td || td.classList.contains("c6bar")) return;
+        const p = parse(td.textContent.trim()); if (!p || !/%/.test(p.suf)) return;
+        td.classList.add("c6bar"); td.style.setProperty("--w", "0%");
+        requestAnimationFrame(() => requestAnimationFrame(() => td.style.setProperty("--w", Math.max(0, Math.min(100, p.v)) + "%"))); });
+    });
+  }
+  let pend = false;
+  const run = () => { pend = false; document.querySelectorAll(".kpi .v, .stage .val, .spcard .v").forEach(countUp); bars(document); };
+  new MutationObserver(() => { if (!pend){ pend = true; requestAnimationFrame(run); } }).observe(document.getElementById("app"), { childList:true, subtree:true });
 })();
 </script>
 </body>
